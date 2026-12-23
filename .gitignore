@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# SQLite local database files
+*.db
+*.db-journal
+*.sqlite3
+
+# Vercel local CLI metadata
+.vercel/
+vercel/.vercel/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

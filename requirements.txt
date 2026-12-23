@@ -1,0 +1,2 @@
+# VyaparFlow uses only the Python 3 Standard Library (zero external pip dependencies).
+# Tested on Python 3.9 - 3.12.

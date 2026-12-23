@@ -1,0 +1,1 @@
+# Zero external pip dependencies — runs on Vercel's built-in Python runtime.

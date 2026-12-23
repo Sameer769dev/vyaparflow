@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyaparFlow — SME Inventory & Nepal VAT Billing System</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-badge">VF</div>
+      <h1>VyaparFlow</h1>
+      <p class="subtitle">Smart Inventory, Sales &amp; 13% VAT Billing for Nepalese SMEs</p>
+      <form id="login-form">
+        <label>Username
+          <input type="text" id="login-username" value="admin" required />
+        </label>
+        <label>Password
+          <input type="password" id="login-password" value="admin123" required />
+        </label>
+        <button type="submit" class="btn primary full">Sign In</button>
+        <p id="login-error" class="error-text"></p>
+      </form>
+      <div class="demo-creds">
+        <strong>Demo Accounts:</strong><br/>
+        Admin: <code>admin</code> / <code>admin123</code><br/>
+        Cashier: <code>cashier</code> / <code>cashier123</code>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="brand-badge small">VF</span>
+        <div>
+          <div class="brand-title">VyaparFlow</div>
+          <div class="brand-sub">TU BIM IT 352</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="pos">POS &amp; VAT Billing</button>
+        <button class="nav-btn" data-tab="inventory">Inventory</button>
+        <button class="nav-btn" data-tab="suppliers">Suppliers</button>
+        <button class="nav-btn" data-tab="invoices">Sales &amp; VAT Register</button>
+        <button class="nav-btn admin-only" data-tab="audit">Audit Logs</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="user-badge" class="user-info"></div>
+        <button id="logout-btn" class="btn ghost full">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 id="page-title">Executive Dashboard</h2>
+        <div id="toast" class="toast hidden"></div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>7-Day Sales Revenue Trend (NPR)</h3>
+            <div id="sales-chart" class="chart-box"></div>
+          </div>
+          <div class="card">
+            <h3>Low-Stock Reorder Alerts</h3>
+            <table class="data-table" id="low-stock-table">
+              <thead><tr><th>SKU</th><th>Product</th><th>Stock</th><th>Reorder</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Recent VAT Invoices</h3>
+          <table class="data-table" id="recent-invoices-table">
+            <thead><tr><th>Invoice No</th><th>Customer</th><th>Payment</th><th>Date</th><th class="num">Total (NPR)</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- POS & VAT BILLING -->
+      <section id="tab-pos" class="tab-panel hidden">
+        <div class="two-col pos-layout">
+          <div class="card">
+            <h3>Add Items to Tax Invoice</h3>
+            <div class="form-row">
+              <select id="pos-product"></select>
+              <input type="number" id="pos-qty" min="1" value="1" style="width:90px" />
+              <button id="pos-add-btn" class="btn primary">Add Item</button>
+            </div>
+            <table class="data-table" id="cart-table">
+              <thead><tr><th>Product</th><th class="num">Price</th><th class="num">Qty</th><th class="num">Line Total</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Customer &amp; Nepal 13% VAT Summary</h3>
+            <label>Customer Name <input type="text" id="pos-customer" placeholder="Walk-in Customer" /></label>
+            <label>Buyer PAN (Optional, 9 digits) <input type="text" id="pos-pan" placeholder="e.g. 601234567" /></label>
+            <label>Payment Method
+              <select id="pos-payment">
+                <option>Cash</option><option>Fonepay/QR</option><option>Card</option><option>Credit</option>
+              </select>
+            </label>
+            <label>Discount (NPR) <input type="number" id="pos-discount" min="0" step="0.01" value="0" /></label>
+            <div class="vat-summary" id="vat-summary"></div>
+            <button id="pos-checkout-btn" class="btn primary full">Generate VAT Invoice</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVENTORY -->
+      <section id="tab-inventory" class="tab-panel hidden">
+        <div class="card">
+          <div class="toolbar">
+            <input type="text" id="inv-search" placeholder="Search by SKU or product name..." />
+            <button id="show-add-product-btn" class="btn primary admin-only">+ Add Product</button>
+          </div>
+          <form id="add-product-form" class="inline-form hidden">
+            <input type="text" id="p-sku" placeholder="SKU (e.g. STN-009)" required />
+            <input type="text" id="p-name" placeholder="Product Name" required />
+            <select id="p-cat"></select>
+            <select id="p-sup"></select>
+            <input type="number" id="p-cost" placeholder="Cost (NPR)" step="0.01" required />
+            <input type="number" id="p-price" placeholder="Sell Price (NPR)" step="0.01" required />
+            <input type="number" id="p-qty" placeholder="Stock Qty" value="10" required />
+            <input type="number" id="p-reorder" placeholder="Reorder Level" value="5" required />
+            <button type="submit" class="btn primary">Save Product</button>
+          </form>
+          <table class="data-table" id="inventory-table">
+            <thead><tr><th>SKU</th><th>Product</th><th>Category</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th><th class="admin-only">Restock</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SUPPLIERS -->
+      <section id="tab-suppliers" class="tab-panel hidden">
+        <div class="card">
+          <div class="toolbar">
+            <h3>Registered Suppliers</h3>
+            <button id="show-add-supplier-btn" class="btn primary admin-only">+ Add Supplier</button>
+          </div>
+          <form id="add-supplier-form" class="inline-form hidden">
+            <input type="text" id="s-name" placeholder="Company Name" required />
+            <input type="text" id="s-contact" placeholder="Contact Person" required />
+            <input type="text" id="s-phone" placeholder="Phone" required />
+            <input type="text" id="s-pan" placeholder="PAN Number" />
+            <input type="text" id="s-address" placeholder="Address" />
+            <button type="submit" class="btn primary">Save Supplier</button>
+          </form>
+          <table class="data-table" id="suppliers-table">
+            <thead><tr><th>Supplier</th><th>Contact Person</th><th>Phone</th><th>PAN</th><th>Address</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SALES & VAT REGISTER -->
+      <section id="tab-invoices" class="tab-panel hidden">
+        <div class="card">
+          <div class="toolbar">
+            <div class="form-row">
+              <input type="date" id="rep-start" />
+              <input type="date" id="rep-end" />
+              <button id="rep-filter-btn" class="btn primary">Filter</button>
+            </div>
+            <a id="export-csv-btn" class="btn ghost" href="/api/export/sales.csv" target="_blank">Export Sales CSV</a>
+          </div>
+          <div class="kpi-grid small" id="report-summary"></div>
+          <table class="data-table" id="invoices-table">
+            <thead><tr><th>Invoice No</th><th>Date</th><th>Customer</th><th>PAN</th><th>Payment</th><th class="num">Taxable</th><th class="num">VAT (13%)</th><th class="num">Total (NPR)</th><th>Print</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AUDIT LOGS -->
+      <section id="tab-audit" class="tab-panel hidden">
+        <div class="card">
+          <h3>System Audit Trail</h3>
+          <table class="data-table" id="audit-table">
+            <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PRINTABLE TAX INVOICE MODAL -->
+  <div id="invoice-modal" class="modal hidden">
+    <div class="modal-content" id="printable-invoice"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

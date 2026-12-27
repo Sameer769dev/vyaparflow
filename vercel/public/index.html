@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VyaparFlow — SME Inventory & Nepal VAT Billing System</title>
+  <title>VyaparFlow SME Inventory & Nepal VAT Billing System</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
+
 <body>
   <div id="login-view" class="login-wrapper">
     <div class="login-card">
@@ -25,8 +27,8 @@
         <p id="login-error" class="error-text"></p>
       </form>
       <div class="demo-creds">
-        <strong>Demo Accounts:</strong><br/>
-        Admin: <code>admin</code> / <code>admin123</code><br/>
+        <strong>Demo Accounts:</strong><br />
+        Admin: <code>admin</code> / <code>admin123</code><br />
         Cashier: <code>cashier</code> / <code>cashier123</code>
       </div>
     </div>
@@ -72,7 +74,14 @@
           <div class="card">
             <h3>Low-Stock Reorder Alerts</h3>
             <table class="data-table" id="low-stock-table">
-              <thead><tr><th>SKU</th><th>Product</th><th>Stock</th><th>Reorder</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th>Stock</th>
+                  <th>Reorder</th>
+                </tr>
+              </thead>
               <tbody></tbody>
             </table>
           </div>
@@ -80,7 +89,16 @@
         <div class="card">
           <h3>Recent VAT Invoices</h3>
           <table class="data-table" id="recent-invoices-table">
-            <thead><tr><th>Invoice No</th><th>Customer</th><th>Payment</th><th>Date</th><th class="num">Total (NPR)</th><th>Action</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Invoice No</th>
+                <th>Customer</th>
+                <th>Payment</th>
+                <th>Date</th>
+                <th class="num">Total (NPR)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
             <tbody></tbody>
           </table>
         </div>
@@ -97,17 +115,29 @@
               <button id="pos-add-btn" class="btn primary">Add Item</button>
             </div>
             <table class="data-table" id="cart-table">
-              <thead><tr><th>Product</th><th class="num">Price</th><th class="num">Qty</th><th class="num">Line Total</th><th></th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th class="num">Price</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Line Total</th>
+                  <th></th>
+                </tr>
+              </thead>
               <tbody></tbody>
             </table>
           </div>
           <div class="card">
             <h3>Customer &amp; Nepal 13% VAT Summary</h3>
             <label>Customer Name <input type="text" id="pos-customer" placeholder="Walk-in Customer" /></label>
-            <label>Buyer PAN (Optional, 9 digits) <input type="text" id="pos-pan" placeholder="e.g. 601234567" /></label>
+            <label>Buyer PAN (Optional, 9 digits) <input type="text" id="pos-pan"
+                placeholder="e.g. 601234567" /></label>
             <label>Payment Method
               <select id="pos-payment">
-                <option>Cash</option><option>Fonepay/QR</option><option>Card</option><option>Credit</option>
+                <option>Cash</option>
+                <option>Fonepay/QR</option>
+                <option>Card</option>
+                <option>Credit</option>
               </select>
             </label>
             <label>Discount (NPR) <input type="number" id="pos-discount" min="0" step="0.01" value="0" /></label>
@@ -136,7 +166,18 @@
             <button type="submit" class="btn primary">Save Product</button>
           </form>
           <table class="data-table" id="inventory-table">
-            <thead><tr><th>SKU</th><th>Product</th><th>Category</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th><th class="admin-only">Restock</th></tr></thead>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th class="num">Cost</th>
+                <th class="num">Price</th>
+                <th class="num">Stock</th>
+                <th>Status</th>
+                <th class="admin-only">Restock</th>
+              </tr>
+            </thead>
             <tbody></tbody>
           </table>
         </div>
@@ -158,7 +199,15 @@
             <button type="submit" class="btn primary">Save Supplier</button>
           </form>
           <table class="data-table" id="suppliers-table">
-            <thead><tr><th>Supplier</th><th>Contact Person</th><th>Phone</th><th>PAN</th><th>Address</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Supplier</th>
+                <th>Contact Person</th>
+                <th>Phone</th>
+                <th>PAN</th>
+                <th>Address</th>
+              </tr>
+            </thead>
             <tbody></tbody>
           </table>
         </div>
@@ -177,7 +226,19 @@
           </div>
           <div class="kpi-grid small" id="report-summary"></div>
           <table class="data-table" id="invoices-table">
-            <thead><tr><th>Invoice No</th><th>Date</th><th>Customer</th><th>PAN</th><th>Payment</th><th class="num">Taxable</th><th class="num">VAT (13%)</th><th class="num">Total (NPR)</th><th>Print</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>PAN</th>
+                <th>Payment</th>
+                <th class="num">Taxable</th>
+                <th class="num">VAT (13%)</th>
+                <th class="num">Total (NPR)</th>
+                <th>Print</th>
+              </tr>
+            </thead>
             <tbody></tbody>
           </table>
         </div>
@@ -188,7 +249,15 @@
         <div class="card">
           <h3>System Audit Trail</h3>
           <table class="data-table" id="audit-table">
-            <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Entity</th>
+                <th>Details</th>
+              </tr>
+            </thead>
             <tbody></tbody>
           </table>
         </div>
@@ -203,4 +272,5 @@
 
   <script src="/static/app.js"></script>
 </body>
+
 </html>

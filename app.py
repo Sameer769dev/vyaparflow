@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""VyaparFlow — Smart Inventory, Sales & VAT Billing System for Nepalese SMEs.
-Tribhuvan University, Faculty of Management — IT 352: Project (BIM 6th Semester).
+"""VyaparFlow  Smart Inventory, Sales & VAT Billing System for Nepalese SMEs.
+Tribhuvan University, Faculty of Management  IT 352: Project (BIM 6th Semester).
 Zero external pip dependencies: runs with Python 3 standard library.
 """
 

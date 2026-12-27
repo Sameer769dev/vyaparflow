@@ -25,7 +25,7 @@ async function init() {
     if (me.authenticated) {
       enterApp(me.user);
     }
-  } catch (_) {}
+  } catch (_) { }
 }
 
 document.getElementById("login-form").addEventListener("submit", async (e) => {
@@ -123,7 +123,7 @@ async function loadCatalog(q = "") {
   state.suppliers = sRes.suppliers;
 
   document.getElementById("pos-product").innerHTML = state.products
-    .map((p) => `<option value="${p.product_id}">${p.sku} — ${p.name} (${fmt(p.unit_price)} | Stock: ${p.stock_qty})</option>`)
+    .map((p) => `<option value="${p.product_id}">${p.sku}  ${p.name} (${fmt(p.unit_price)} | Stock: ${p.stock_qty})</option>`)
     .join("");
   document.getElementById("p-cat").innerHTML = state.categories.map((c) => `<option value="${c.category_id}">${c.name}</option>`).join("");
   document.getElementById("p-sup").innerHTML = state.suppliers.map((s) => `<option value="${s.supplier_id}">${s.name}</option>`).join("");

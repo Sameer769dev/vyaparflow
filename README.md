@@ -1,4 +1,4 @@
-# VyaparFlow — Smart Inventory, Sales & 13% VAT Billing System
+# VyaparFlow  Smart Inventory, Sales & 13% VAT Billing System
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-1E3A5F?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Database-SQLite%203%20(3NF)-0F766E)
@@ -9,7 +9,7 @@
 
 | Academic Metadata | Details |
 | :--- | :--- |
-| **Course** | IT 352: Project (Bachelor of Information Management — 6th Semester) |
+| **Course** | IT 352: Project (Bachelor of Information Management  6th Semester) |
 | **College** | Aarambha College, Bharatpur, Chitwan, Nepal |
 | **University** | Faculty of Management, Tribhuvan University |
 | **Project Members** | Samir Baral (T.U. Reg. `7-2-1234-104-2023`, Roll `16595/23`)<br>Santosh Subedi (T.U. Reg. `7-2-1234-103-2024`, Roll `16600/23`) |

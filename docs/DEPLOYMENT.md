@@ -11,7 +11,7 @@ git remote add origin https://github.com/<your-username>/vyaparflow.git
 git push -u origin main
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) will automatically run all 9 automated tests on your push.
+GitHub Actions (`.github/workflows/ci.yml`) will automatically run all 12 automated tests on your push.
 
 ## 2. Host on Vercel from GitHub (Using the `vercel/` Folder)
 1. Sign in to [Vercel](https://vercel.com) with your GitHub account.

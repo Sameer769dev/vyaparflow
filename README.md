@@ -30,7 +30,7 @@
 ## Repository Structure
 ```text
 vyaparflow/
-├── .github/workflows/ci.yml   # GitHub Actions CI (runs all 9 tests on push/PR)
+├── .github/workflows/ci.yml   # GitHub Actions CI (runs all 12 tests on push/PR)
 ├── docs/                      # Architecture, API, Database, Deployment & Diagrams
 │   ├── ARCHITECTURE.md
 │   ├── API.md
@@ -38,14 +38,14 @@ vyaparflow/
 │   ├── DEPLOYMENT.md
 │   └── diagrams/              # Gantt, 3-Tier Architecture, DFD-0, ER Diagram
 ├── vercel/                    # Dedicated folder for hosting on Vercel from GitHub
-│   ├── vercel.json            # API rewrites (/api/* -> /api/index.py)
+│   ├── vercel.json            # Vercel config (direct Python /api/* routing)
 │   ├── requirements.txt
 │   ├── README.md
 │   ├── api/                   # Vercel Python Serverless Function + backend modules
 │   └── public/                # Static SPA frontend (index.html, CSS, JS)
 ├── templates/index.html       # Local SPA template
 ├── static/                    # Local CSS & JavaScript
-├── tests/test_app.py          # 9 automated unit & HTTP integration tests
+├── tests/test_app.py          # 12 automated unit & HTTP integration tests
 ├── app.py                     # Local multi-threaded HTTP server entry point
 ├── auth.py                    # PBKDF2-SHA256 hashing & HMAC-SHA256 tokens
 ├── database.py                # 3NF SQLite schema & Nepalese SME sample seeder
@@ -82,7 +82,7 @@ Open **`http://127.0.0.1:5000`** in your browser.
 ```bash
 python3 -m unittest discover -s tests -v
 ```
-Expected output: `Ran 9 tests ... OK` (covers password hashing, token tamper rejection, HTTP 401/403 RBAC, product CRUD, Nepal 13% VAT precision, atomic overselling rollback, and CSV export).
+Expected output: `Ran 12 tests ... OK` (covers password hashing, token tamper rejection, HTTP 401/403 RBAC, product CRUD, Nepal 13% VAT precision, atomic overselling rollback, CSV export, favicons, and Vercel handler routing).
 
 ---
 

@@ -24,7 +24,7 @@ GitHub Actions (`.github/workflows/ci.yml`) will automatically run all 9 automat
 5. Click **Deploy**.
 
 ### How the `vercel/` Folder Works
-- `vercel/public/` serves the SPA frontend (`index.html`, `static/style.css`, `static/app.js`) via Vercel's global CDN.
-- `vercel/vercel.json` rewrites `/api/*` requests to the Python Serverless Function at `vercel/api/index.py`.
+- `vercel/public/` serves the SPA frontend (`index.html`, `favicon.svg`, `favicon.ico`, `static/style.css`, `static/app.js`) via Vercel's global CDN.
+- `vercel/vercel.json` leaves routing un-rewritten so Vercel's Python framework preset routes `/api/*` directly to `vercel/api/index.py` with the original request path preserved. (An internal rewrite to `/api/index` would replace the request path and cause 404s.)
 - `vercel/api/index.py` exposes Vercel's native `handler(BaseHTTPRequestHandler)` and initializes SQLite at `/tmp/vyaparflow.db` (the writable directory on Vercel Serverless) with pre-seeded Nepalese SME demo data on cold start.
 - **Note**: Serverless `/tmp` storage resets on cold starts, which is ideal for live demonstrations and TU defense previews. For permanent multi-branch cloud storage in production, connect an external PostgreSQL or Turso/LibSQL database.

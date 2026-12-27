@@ -98,6 +98,10 @@ class VyaparFlowHandler(BaseHTTPRequestHandler):
 
         if path == "/" or path == "/index.html":
             return self._serve_file("templates/index.html", "text/html; charset=utf-8")
+        if path == "/favicon.svg":
+            return self._serve_file("static/favicon.svg", "image/svg+xml")
+        if path == "/favicon.ico":
+            return self._serve_file("static/favicon.ico", "image/x-icon")
         if path == "/static/style.css":
             return self._serve_file("static/style.css", "text/css; charset=utf-8")
         if path == "/static/app.js":

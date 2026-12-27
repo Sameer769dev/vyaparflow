@@ -3,6 +3,7 @@
 import json
 import os
 import sys
+import threading
 import urllib.parse
 from datetime import datetime
 from http import cookies
@@ -29,11 +30,18 @@ from services import (
 
 # Vercel serverless filesystem is read-only except /tmp
 VERCEL_DB_PATH = os.environ.get("VYAPARFLOW_DB", "/tmp/vyaparflow.db")
+_DB_LOCK = threading.Lock()
+_DB_READY = False
 
 
 def _ensure_db():
-    if not os.path.exists(VERCEL_DB_PATH):
-        init_db(db_path=VERCEL_DB_PATH, seed=True)
+    global _DB_READY
+    if _DB_READY and os.path.exists(VERCEL_DB_PATH):
+        return
+    with _DB_LOCK:
+        if not (_DB_READY and os.path.exists(VERCEL_DB_PATH)):
+            init_db(db_path=VERCEL_DB_PATH, seed=True)
+            _DB_READY = True
 
 
 class handler(BaseHTTPRequestHandler):
@@ -90,7 +98,7 @@ class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         _ensure_db()
         parsed = urllib.parse.urlparse(self.path)
-        path = parsed.path
+        path = parsed.path.rstrip("/") or "/"
         qs = urllib.parse.parse_qs(parsed.query)
 
         if path == "/api/health":
@@ -187,7 +195,7 @@ class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         _ensure_db()
         parsed = urllib.parse.urlparse(self.path)
-        path = parsed.path
+        path = parsed.path.rstrip("/") or "/"
 
         if path == "/api/login":
             try:
